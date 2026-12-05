@@ -14,6 +14,8 @@ that is another host, export with --out and copy the folders there.
     tools/bb_export.py --all --out /tmp/bb-themes           # all, elsewhere
     bb theme set tokyonight-storm                           # then activate
 
+A slug that is also a bb built-in id (dracula, gruvbox) installs as rain-<slug>.
+
 Token model: bb derives its neutral ramp from --canvas / --ink and its focus
 and selection tints from --primary; see bb's theming reference (bb-cli skill,
 references/theming.md).
@@ -52,6 +54,14 @@ CODE_THEMES = {
 def code_theme(slug):
     best = max((k for k in CODE_THEMES if slug == k or slug.startswith(k + "-")), key=len, default=None)
     return CODE_THEMES.get(best)
+
+
+# bb's built-in theme ids win over a custom folder of the same name.
+BUILTIN_IDS = {"default", "nord", "dracula", "solarized", "gruvbox", "catppuccin"}
+
+
+def theme_id(slug):
+    return f"rain-{slug}" if slug in BUILTIN_IDS else slug
 
 
 MIN_TEXT = 4.5  # body-size text that carries meaning
@@ -146,7 +156,7 @@ def main():
     out = Path(a.out) if a.out else Path(subprocess.run(
         ["bb", "theme", "dir"], check=True, capture_output=True, text=True).stdout.strip())
     for slug in slugs:
-        d = out / slug
+        d = out / theme_id(slug)
         d.mkdir(parents=True, exist_ok=True)
         (d / "theme.css").write_text(css(slug))
         code = code_theme(slug)
@@ -154,6 +164,8 @@ def main():
             (d / "theme.json").write_text(json.dumps(
                 {"codeTheme": {"dark": code[0], "light": code[1]}}, indent=2) + "\n")
         print(f"{slug}: {d / 'theme.css'}")
+        if theme_id(slug) != slug:
+            print(f"  (installed as {theme_id(slug)}: bb has a built-in '{slug}')")
 
 
 if __name__ == "__main__":
