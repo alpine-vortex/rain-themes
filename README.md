@@ -44,6 +44,7 @@ See the **[gallery](GALLERY.md)** for previews of every Discord theme side by si
 | Desktop | Brave | Theme seed colour |
 | Desktop | Vesktop (Discord) | A Vencord theme reusing the Rain mapping |
 | Desktop | ChatGPT and other sites | Dark Reader values in the palette's README |
+| Desktop | bb (agent IDE) app theme | `tools/bb_export.py <slug>…` writes `theme.css` (light + dark, terminal colours) and a matching code theme into `bb theme dir`; then `bb theme set <slug>` |
 
 Per palette, `<slug>/` holds the Rain theme (`<slug>.json`), a colour mockup
 (`<slug>-preview.html`) and notes (`<slug>-notes.md`: mapping and contrast
